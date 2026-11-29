@@ -27,6 +27,7 @@ namespace UrbanDrive.ConsoleApp.Services
             var carro = new Carro(ProximoIdentificador(), placa, modelo, valorBaseDiaria,
                                   quantidadePortas, tipoCombustivel);
             frota.AdicionarVeiculo(carro);
+            ConfirmarIdentificador();
             return carro;
         }
 
@@ -36,6 +37,7 @@ namespace UrbanDrive.ConsoleApp.Services
             var patinete = new Patinete(ProximoIdentificador(), placa, modelo, valorBaseDiaria,
                                         autonomiaBateriaKm);
             frota.AdicionarVeiculo(patinete);
+            ConfirmarIdentificador();
             return patinete;
         }
 
@@ -75,10 +77,15 @@ namespace UrbanDrive.ConsoleApp.Services
             return veiculo;
         }
 
+        // Próximo ID, sem consumir: só avança depois que o veículo é criado e entra na frota
         private string ProximoIdentificador()
         {
+            return $"V{sequencialIdentificador + 1:D3}";
+        }
+
+        private void ConfirmarIdentificador()
+        {
             sequencialIdentificador++;
-            return $"V{sequencialIdentificador:D3}";
         }
     }
 }
