@@ -1,6 +1,6 @@
 # Diagrama de classes — UrbanDrive
 
-Versão atual: **Sprint 3** (herança, sobrescrita, sobrecarga, polimorfismo e classe `sealed`).
+Versão atual: **Sprint 4, parcial** (`Veiculo` abstrata e interface `IImprimivel`; `IEletrico`, `CarroEletrico` e o menu de console ainda em andamento).
 
 O histórico deste arquivo no repositório mostra a evolução do diagrama a cada sprint.
 
@@ -8,13 +8,20 @@ O histórico deste arquivo no repositório mostra a evolução do diagrama a cad
 classDiagram
     direction LR
 
+    class IImprimivel {
+        <<interface>>
+        +GerarRelatorio() string
+    }
+
     class Veiculo {
+        <<abstract>>
         -Regex FormatoPlaca$
         -string identificador
         -string placa
         -string modelo
         -decimal valorBaseDiaria
-        +Veiculo(identificador, placa, modelo, valorBaseDiaria)
+        #Veiculo(identificador, placa, modelo, valorBaseDiaria)
+        +string Tipo*
         +string Identificador
         +string Placa
         +string Modelo
@@ -22,6 +29,8 @@ classDiagram
         +CalcularAluguel(int dias) decimal
         +RealizarManutencao() string
         +RealizarManutencao(string pecaSubstituida) string
+        +GerarRelatorio() string
+        #DetalhesRelatorio() IEnumerable~string~
         +ToString() string
     }
 
@@ -31,8 +40,10 @@ classDiagram
         -string tipoCombustivel
         +Carro(identificador, placa, modelo, valorBaseDiaria, quantidadePortas, tipoCombustivel)
         +int QuantidadePortas
+        +string Tipo
         +string TipoCombustivel
         +CalcularAluguel(int dias) decimal
+        #DetalhesRelatorio() IEnumerable~string~
         +ToString() string
     }
 
@@ -42,8 +53,10 @@ classDiagram
         +decimal DescontoLongoPeriodo$
         -int autonomiaBateriaKm
         +Patinete(identificador, placa, modelo, valorBaseDiaria, autonomiaBateriaKm)
+        +string Tipo
         +int AutonomiaBateriaKm
         +CalcularAluguel(int dias) decimal
+        #DetalhesRelatorio() IEnumerable~string~
         +ToString() string
     }
 
@@ -67,6 +80,7 @@ classDiagram
         +AdicionarVeiculo(veiculo)
         +RemoverVeiculo(placa) bool
         +BuscarPorPlaca(placa) Veiculo
+        +GerarRelatorio() string
         +ToString() string
     }
 
@@ -99,9 +113,13 @@ classDiagram
         +DateTime DataRetirada
         -ValidarCnh()
         +CalcularValorTotal() decimal
+        +GerarRelatorio() string
         +ToString() string
     }
 
+    IImprimivel <|.. Veiculo : implementa
+    IImprimivel <|.. Frota : implementa
+    IImprimivel <|.. Locacao : implementa
     Veiculo <|-- Carro : herança
     Veiculo <|-- Patinete : herança
     Frota "1" o-- "0..*" Veiculo : agregação
@@ -118,9 +136,12 @@ classDiagram
 
 | Símbolo | Significado |
 |---|---|
-| `+` / `-` / `~` | Público / privado / interno (`internal`) |
+| `+` / `-` / `#` / `~` | Público / privado / protegido (`protected`) / interno (`internal`) |
 | `$` | Membro estático |
+| `*` (depois do nome) | Membro abstrato |
+| `<<abstract>>`, `<<interface>>`, `<<sealed>>`, `<<static>>` | Classe abstrata, interface, classe selada, classe estática |
 | `<|--` | Herança |
+| `<|..` | Implementação de interface |
 | `o--` (losango vazio) | Agregação: a parte existe independentemente do todo |
 | `*--` (losango cheio) | Composição: a parte é criada pelo todo e não existe sem ele |
 | `-->` | Associação |
@@ -128,6 +149,8 @@ classDiagram
 
 ## Relacionamentos
 
+- **Abstração — `Veiculo`:** classe abstrata (Sprint 4), com construtor `protected` e a propriedade abstrata `Tipo`, que cada subclasse implementa. Não pode ser instanciada; concentra os dados, as validações e as regras comuns.
+- **Interface `IImprimivel`:** implementada por `Veiculo` (e, por herança, por `Carro` e `Patinete`), `Frota` e `Locacao`. Em `Veiculo`, `GerarRelatorio()` monta as linhas comuns e chama o método `protected virtual DetalhesRelatorio()`, que cada subclasse sobrescreve só com os próprios dados.
 - **Herança — `Carro` e `Patinete` → `Veiculo`:** as subclasses reaproveitam os dados e as validações de `Veiculo` e repassam os valores comuns pelo construtor com `base`. `Patinete` é `sealed`: nenhuma classe pode herdar dela.
 - **Sobrescrita e polimorfismo — `CalcularAluguel(int dias)`:** `Veiculo` define o método como `virtual` (diária × dias). `Carro` (+5% de seguro) e `Patinete` (10% de desconto a partir de 3 dias) o sobrescrevem com `override`, chamando `base.CalcularAluguel(dias)`, sem repetir a regra nem a validação. `Locacao` chama `Veiculo.CalcularAluguel(Dias)` sem saber o tipo real do veículo.
 - **Sobrecarga — `RealizarManutencao`:** `Veiculo` tem duas versões do método, sem parâmetro e com `string pecaSubstituida`, herdadas por todas as subclasses.
@@ -140,11 +163,14 @@ classDiagram
 
 | Classe | Sprint | Situação |
 |---|---|---|
-| `Veiculo` | 1 (métodos polimórficos na Sprint 3) | Implementada |
-| `Carro` | 1 (sobrescrita na Sprint 3) | Implementada |
+| `Veiculo` (abstrata) | 1 (polimorfismo na 3, abstrata e `IImprimivel` na 4) | Implementada |
+| `Carro` | 1 (sobrescrita na 3) | Implementada |
 | `Patinete` (`sealed`) | 3 | Implementada |
+| `IImprimivel` | 4 | Implementada |
 | `ConfiguradorSistema` | 2 | Implementada |
-| `Frota` | 2 | Implementada |
+| `Frota` | 2 (`IImprimivel` na 4) | Implementada |
 | `Motorista` | 2 | Implementada |
 | `CNH` | 2 | Implementada |
-| `Locacao` | 2 | Implementada |
+| `Locacao` | 2 (`IImprimivel` na 4) | Implementada |
+| `IEletrico`, `CarroEletrico` | 4 | A fazer (T4.3) |
+| Menu de console (`Services/`) | 4 | Em andamento (T4.5, PR #59) |

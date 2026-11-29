@@ -12,10 +12,10 @@ Backlog priorizado, derivado dos requisitos funcionais RF01 a RF10 do enunciado.
 | PBI-06 | RF02 | `Carro` e `Patinete` (herança, `sealed`) | Alta | PBI-01 | 3 | 6h | ✔️ Concluído |
 | PBI-07 | RF05 | `CalcularAluguel(int dias)` polimórfico | Alta | PBI-06 | 3 | 6h | ✔️ Concluído |
 | PBI-08 | RF06 | Manutenção (sobrecarga de `RealizarManutencao`) | Média | PBI-06 | 3 | 4h | ✔️ Concluído |
-| PBI-09 | RF08 | `IImprimivel` e relatórios | Média | PBI-06 | 4 | 5h | ⏳ Não iniciado |
+| PBI-09 | RF08 | `IImprimivel` e relatórios | Média | PBI-06 | 4 | 5h | 🔄 Em andamento |
 | PBI-10 | RF09 | `IEletrico` e `CarroEletrico` | Média | PBI-06 | 4 | 5h | ⏳ Não iniciado |
-| PBI-11 | RF10 | Menu de console (cadastro e consulta) | Alta | PBI-01 a PBI-10 | 4 | 8h | ⏳ Não iniciado |
-| PBI-12 | — | `Veiculo` abstrato, integração e testes finais | Alta | PBI-06 a PBI-10 | 4 | 6h | ⏳ Não iniciado |
+| PBI-11 | RF10 | Menu de console (cadastro e consulta) | Alta | PBI-01 a PBI-10 | 4 | 8h | 🔄 Em andamento |
+| PBI-12 | — | `Veiculo` abstrato, integração e testes finais | Alta | PBI-06 a PBI-10 | 4 | 6h | 🔄 Em andamento |
 
 ## Critérios de priorização
 
@@ -48,4 +48,7 @@ Backlog priorizado, derivado dos requisitos funcionais RF01 a RF10 do enunciado.
 | 27/11/2026 | Encerramento da Sprint 3 | Todos os itens selecionados (PBI-06 a PBI-08) concluídos, 5 dias após o período previsto. |
 | 27/11/2026 | Implementação antecipada da Sprint 4 (PRs #46 a #53) revertida | A Sprint 4 foi iniciada antes do planejamento conjunto do grupo. PBI-09 a PBI-12 voltam a "Não iniciado" e serão planejados pelos dois integrantes. |
 | 29/11/2026 | Início da Sprint 4: PBI-09 a PBI-12 selecionados | Planejamento da Sprint 4 com tarefas divididas entre os integrantes. Tarefas T4.4 (reorganização dos testes) e T4.9 (relatório final) adicionadas no planejamento detalhado. |
+| 29/11/2026 | PBI-11 e PBI-12 em andamento: testes fora do `Program.cs` (PR #56) e `Veiculo` abstrata (PR #57) | Entrega da T4.4 e da T4.1. |
+| 29/11/2026 | PBI-09 em andamento: `IImprimivel` em veículos, `Frota` e `Locacao` (PR #58) | Entrega da T4.2. Falta exibir os relatórios no menu (T4.5). |
+| 29/11/2026 | PBI-11: menu de console, parte 1, em revisão (PR #59) | Entrega parcial da T4.5. A T4.3 (PBI-10) fica liberada com a T4.2 na `main`. |
 | --/--/2026 | _(registrar as próximas alterações)_ | |
