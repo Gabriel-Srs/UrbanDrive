@@ -1,3 +1,4 @@
+using UrbanDrive.ConsoleApp.Services;
 using UrbanDrive.ConsoleApp.Testes;
 
 namespace UrbanDrive.ConsoleApp
@@ -7,9 +8,14 @@ namespace UrbanDrive.ConsoleApp
     {
         static int Main(string[] args)
         {
-            // dotnet run -- --testes: executa os testes (código de saída 0 se todos passarem).
-            // Até o menu de console (T4.5) ficar pronto, dotnet run sem argumentos também executa os testes.
-            return TestesUrbanDrive.Executar() == 0 ? 0 : 1;
+            // dotnet run -- --testes: executa os testes (código de saída 0 se todos passarem)
+            if (args.Contains("--testes"))
+                return TestesUrbanDrive.Executar() == 0 ? 0 : 1;
+
+            // dotnet run: abre o menu de console
+            var menu = new MenuConsole(new ServicoVeiculos(), Console.In, Console.Out);
+            menu.Executar();
+            return 0;
         }
     }
 }
