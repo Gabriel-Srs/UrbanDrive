@@ -113,7 +113,28 @@ Regras: cada branch sai da `main` atualizada (sem PRs empilhados); um PR por tar
 
 ## G. Resultado da sprint
 
-_A ser preenchido ao final da sprint, de acordo com o resultado real._
+### Registro parcial em 29/11/2026
+
+Situação no meio da sprint. O resultado final será registrado abaixo deste quadro, sem alterar este registro.
+
+| Item ou tarefa | Situação | Evidência | Observações |
+|---|---|---|---|
+| Planejamento | Concluído | PR #55 | Integrado na `main` no primeiro dia da sprint (29/11), revisado por Samuel Elias. |
+| T4.1 — `Veiculo` abstrata | Concluído | PR #57 (issue #37), `Models/Veiculo.cs` | Construtor `protected`. Os 15 `new Veiculo(...)` dos testes passaram a usar `VeiculoTeste`, uma subclasse mínima e privada dos testes, mantendo os valores esperados das sprints anteriores. |
+| T4.2 — `IImprimivel` | Concluído | PR #58 (issue #38), `Interfaces/IImprimivel.cs` | Implementada por `Veiculo` (e subclasses), `Frota` e `Locacao`. `Tipo` passou a ser propriedade abstrata de `Veiculo`; cada subclasse sobrescreve `DetalhesRelatorio()`. |
+| T4.3 — `IEletrico` e `CarroEletrico` | Não iniciado | — | Liberada com a T4.2 na `main`. Responsável: Samuel Elias. |
+| T4.4 — Testes fora do `Program.cs` | Concluído | PR #56 (issue #40), `Testes/TestesUrbanDrive.cs` | Nenhum teste alterado; o Git registra como renomeação. |
+| T4.5 — Menu de console | Em andamento | PR #59 (issue #41) | Parte 1 (cadastro, listagem, consulta, simulação de aluguel e manutenção) em revisão; ajuste do identificador sequencial solicitado na revisão. Parte 2 (recarga e relatórios) depende da T4.3. Responsável: Samuel Elias. |
+| T4.6 — Testes finais | Não iniciado | — | Depende da T4.3 e da T4.5. Responsável: Samuel Elias. |
+| T4.7 — Diagrama e backlog | Em andamento | PR #60 (issue #43) | Parte 1 com `Veiculo` abstrata e `IImprimivel`. A parte 2 depende da T4.3 e da T4.5. |
+| T4.8 — README e roteiro da apresentação | Não iniciado | — | Responsável: Samuel Elias. |
+| T4.9 — Resultado, retrospectiva e relatório final | Em andamento | Esta seção, [relatorio-final.md](../relatorio-final.md) | Registro parcial e rascunho do relatório final; a retrospectiva será feita em conjunto. |
+
+Na `main`, em 29/11: build com 0 avisos e `dotnet run -- --testes` com **99 aprovados, 0 reprovados**.
+
+**Quadro do GitHub Projects no meio da sprint (29/11):**
+
+![Quadro da Sprint 4 em andamento](../../imagens/sprint4-quadro-andamento.png)
 
 ## H. Retrospectiva
 
