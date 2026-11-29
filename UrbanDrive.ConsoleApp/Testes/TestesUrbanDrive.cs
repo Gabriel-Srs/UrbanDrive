@@ -1,3 +1,4 @@
+using UrbanDrive.ConsoleApp.Interfaces;
 using UrbanDrive.ConsoleApp.Models;
 
 namespace UrbanDrive.ConsoleApp.Testes
@@ -11,6 +12,11 @@ namespace UrbanDrive.ConsoleApp.Testes
             public VeiculoTeste(string identificador, string placa, string modelo, decimal valorBaseDiaria)
                 : base(identificador, placa, modelo, valorBaseDiaria)
             {
+            }
+
+            public override string Tipo
+            {
+                get { return "Veículo de teste"; }
             }
         }
 
@@ -33,6 +39,7 @@ namespace UrbanDrive.ConsoleApp.Testes
             TestarSprint3Manutencao();
             TestarSprint3Patinete();
             TestarSprint4VeiculoAbstrato();
+            TestarSprint4Imprimivel();
 
             Console.WriteLine();
             Console.WriteLine($"Resultado: {aprovados} aprovados, {reprovados} reprovados.");
@@ -410,6 +417,56 @@ namespace UrbanDrive.ConsoleApp.Testes
             Verificar("Carro e Patinete continuam sendo Veiculo", carro is Veiculo && patinete is Veiculo);
             DeveFalhar("Validação herdada continua valendo (placa inválida no Carro)",
                 () => new Carro("S403", "XX-1", "Carro Teste", 100m, 4, "Flex"));
+            Console.WriteLine();
+        }
+
+        // Sprint 4 - IImprimivel (T4.2)
+        private static void TestarSprint4Imprimivel()
+        {
+            Console.WriteLine("##### Sprint 4: IImprimivel #####");
+            Console.WriteLine();
+
+            var carro = new Carro("R401", "NNN4N44", "VW Polo", 130m, 4, "Flex");
+            var patinete = new Patinete("R402", "PPP6P66", "Segway Ninebot", 45m, 40);
+            var frota = new Frota("Frota Relatórios");
+            frota.AdicionarVeiculo(carro);
+            frota.AdicionarVeiculo(patinete);
+            var motorista = new Motorista("Bruno Lima", "99988877766", "B", new DateTime(2030, 5, 20));
+            var locacao = new Locacao(motorista, carro, 2, new DateTime(2026, 11, 29));
+
+            Verificar("Tipo é um membro abstrato de Veiculo",
+                typeof(Veiculo).GetProperty(nameof(Veiculo.Tipo))!.GetMethod!.IsAbstract);
+            Verificar("Tipo de cada subclasse: Carro e Patinete", carro.Tipo == "Carro" && patinete.Tipo == "Patinete");
+
+            // Polimorfismo por interface: a mesma chamada para objetos de tipos diferentes
+            var imprimiveis = new List<IImprimivel> { carro, patinete, frota, locacao };
+            foreach (IImprimivel imprimivel in imprimiveis)
+            {
+                Console.WriteLine(imprimivel.GerarRelatorio());
+                Console.WriteLine();
+            }
+            Verificar("Veículos, Frota e Locacao são IImprimivel", imprimiveis.All(i => i.GerarRelatorio().Length > 0));
+
+            string relCarro = carro.GerarRelatorio();
+            Verificar("Relatório do Carro tem tipo, placa, modelo, portas e combustível",
+                relCarro.Contains("Tipo: Carro") && relCarro.Contains("NNN4N44") && relCarro.Contains("VW Polo") &&
+                relCarro.Contains("Portas: 4") && relCarro.Contains("Combustível: Flex"));
+
+            string relPatinete = patinete.GerarRelatorio();
+            Verificar("Relatório do Patinete tem autonomia e desconto, sem portas",
+                relPatinete.Contains("Tipo: Patinete") && relPatinete.Contains("40 km") &&
+                relPatinete.Contains("Desconto") && !relPatinete.Contains("Portas"));
+
+            string relFrota = frota.GerarRelatorio();
+            Verificar("Relatório da Frota lista os 2 veículos",
+                relFrota.Contains("Veículos: 2") && relFrota.Contains("NNN4N44") && relFrota.Contains("PPP6P66"));
+            Verificar("Relatório da Frota vazia informa que não há veículos",
+                new Frota("Vazia").GerarRelatorio().Contains("nenhum veículo"));
+
+            string relLocacao = locacao.GerarRelatorio();
+            Verificar("Relatório da Locacao tem motorista, placa, dias e total",
+                relLocacao.Contains("Bruno Lima") && relLocacao.Contains("NNN4N44") &&
+                relLocacao.Contains("Dias: 2") && relLocacao.Contains($"{locacao.CalcularValorTotal():F2}"));
             Console.WriteLine();
         }
 
