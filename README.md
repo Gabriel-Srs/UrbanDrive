@@ -92,6 +92,7 @@ UrbanDrive/
     │   ├── backlog.md            # Product Backlog e histórico de evolução
     │   ├── relatorio-final.md    # Evolução das sprints, decisões e dificuldades
     │   ├── apresentacao.md       # Roteiro da apresentação
+    │   ├── slides-apresentacao.pdf # Slides da apresentação final
     │   ├── sprints/              # Planejamento, resultado e retrospectiva de cada sprint
     │   ├── diagramas/            # Diagrama de classes
     │   └── evidencias/           # Saída dos testes
@@ -110,6 +111,7 @@ UrbanDrive/
 | [Diagrama de classes](UrbanDrive.ConsoleApp/docs/diagramas/diagrama-classes.md) | Classes, atributos, métodos e relações |
 | [Relatório final](UrbanDrive.ConsoleApp/docs/relatorio-final.md) | Evolução das sprints, principais decisões e dificuldades |
 | [Roteiro da apresentação](UrbanDrive.ConsoleApp/docs/apresentacao.md) | Ordem da demonstração e conceitos mostrados em cada passo |
+| [Slides da apresentação](UrbanDrive.ConsoleApp/docs/slides-apresentacao.pdf) | Slides usados na apresentação final (PDF, 16 slides) |
 
 O acompanhamento das tarefas é feito no quadro do GitHub Projects **Product Backlog**, vinculado a este repositório.
 

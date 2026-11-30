@@ -4,6 +4,8 @@
 
 Roteiro da demonstração final: o que mostrar, em que ordem, com quais dados e qual conceito de POO aparece em cada passo. Os tempos são aproximados.
 
+Slides da apresentação: [slides-apresentacao.pdf](slides-apresentacao.pdf).
+
 ## 1. Preparação (antes de começar)
 
 - [ ] `.NET 9 SDK` instalado (`dotnet --list-sdks`).
