@@ -77,7 +77,7 @@ namespace UrbanDrive.ConsoleApp.Models
         // Exibição
         public override string ToString()
         {
-            return $"[{Tipo}] {base.ToString()} | Autonomia: {AutonomiaBateriaKm} km";
+            return $"[{Tipo}] {base.ToString()} | Autonomia: {AutonomiaBateriaKm} km | Carga: {CargaBateriaPercentual}%";
         }
     }
 }
