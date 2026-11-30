@@ -98,10 +98,9 @@ Os dois integrantes usaram assistentes de inteligência artificial no desenvolvi
 - Cada PR foi validado com o build sem avisos, os testes automatizados sem reprovações e, no caso do menu, com a execução das opções.
 - Problemas encontrados nas revisões foram corrigidos antes do merge, como o identificador do menu que pulava números (PR #59).
 
-**Gabriel Soares:** o uso de IA foi maior nas Sprints 3 e 4. Este foi um dos projetos acadêmicos em que mais entendi como usar essa ferramenta, e consegui conferir o que foi produzido por já ter mais conhecimento de programação, adquirido nas disciplinas do curso, e de Programação Orientada a Objetos, estudada neste semestre.
+**Gabriel Soares:** O uso de IA foi maior nas Sprints 3 e 4. Este foi um dos projetos acadêmicos em que mais entendi como usar essa ferramenta, e consegui conferir o que foi produzido por já ter mais conhecimento de programação, adquirido nas disciplinas do curso, e de Programação Orientada a Objetos, estudada neste semestre.
 
-**Samuel Elias:** **[completar]**
-
+**Samuel Elias:** Como dito, nas sprints 3 e 4 a complexidade subiu, e como estamos em um número menor de pessoas (Somente eu e o Gabriel) foi necessário utilizar IA para conseguir realizar as demandas a tempo. Então dúvidas sobre partes de código, como utilizar as metodologias, documentação e slides, tiveram auxílio de Inteligência artificial, mas prezando sempre entender e questionar o porque de cada decisão ao invés de somente aceitar o que foi proposto pela IA.
 ## 7. Lições aprendidas
 
 - Integrar o planejamento e as tarefas com dependência no início da sprint reduz o risco de atraso.
