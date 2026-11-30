@@ -162,7 +162,7 @@ classDiagram
         +CadastrarCarro(placa, modelo, valorBaseDiaria, quantidadePortas, tipoCombustivel) Carro
         +CadastrarPatinete(placa, modelo, valorBaseDiaria, autonomiaBateriaKm) Patinete
         +BuscarPorPlaca(placa) Veiculo
-        +SimularAluguel(placa, dias) Tuple~decimal,decimal~
+        +SimularAluguel(placa, dias)
         +RealizarManutencao(placa, pecaSubstituida) string
     }
 
