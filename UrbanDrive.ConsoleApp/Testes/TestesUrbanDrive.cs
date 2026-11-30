@@ -1,5 +1,6 @@
 using UrbanDrive.ConsoleApp.Interfaces;
 using UrbanDrive.ConsoleApp.Models;
+using UrbanDrive.ConsoleApp.Services;
 
 namespace UrbanDrive.ConsoleApp.Testes
 {
@@ -40,6 +41,8 @@ namespace UrbanDrive.ConsoleApp.Testes
             TestarSprint3Patinete();
             TestarSprint4VeiculoAbstrato();
             TestarSprint4Imprimivel();
+            TestarSprint4Eletrico();
+            TestarSprint4Menu();
 
             Console.WriteLine();
             Console.WriteLine($"Resultado: {aprovados} aprovados, {reprovados} reprovados.");
@@ -467,6 +470,144 @@ namespace UrbanDrive.ConsoleApp.Testes
             Verificar("Relatório da Locacao tem motorista, placa, dias e total",
                 relLocacao.Contains("Bruno Lima") && relLocacao.Contains("NNN4N44") &&
                 relLocacao.Contains("Dias: 2") && relLocacao.Contains($"{locacao.CalcularValorTotal():F2}"));
+            Console.WriteLine();
+        }
+
+        // Sprint 4 - IEletrico, Bateria e CarroEletrico (T4.3)
+        private static void TestarSprint4Eletrico()
+        {
+            Console.WriteLine("##### Sprint 4: IEletrico e CarroEletrico #####");
+            Console.WriteLine();
+
+            Console.WriteLine("--- Hierarquia e interface ---");
+            var eletrico = new CarroEletrico("E401", "ELE1A23", "BYD Dolphin", 200m, 4, 400);
+            var patinete = new Patinete("E402", "PAT1A23", "Xiaomi Pro 2", 40m, 25);
+            var carro = new Carro("E403", "CAR1A23", "Chevrolet Onix", 150m, 4, "Flex");
+            Console.WriteLine(eletrico);
+            Console.WriteLine(patinete);
+            Verificar("CarroEletrico herda de Carro (Veiculo -> Carro -> CarroEletrico)",
+                eletrico is Carro && eletrico is Veiculo);
+            Verificar("CarroEletrico e Patinete implementam IEletrico; Carro comum não",
+                eletrico is IEletrico && patinete is IEletrico && carro is not IEletrico);
+            Verificar("Tipo do CarroEletrico é 'Carro elétrico' e o combustível é 'Elétrico'",
+                eletrico.Tipo == "Carro elétrico" && eletrico.TipoCombustivel == "Elétrico");
+            Verificar("Aluguel do CarroEletrico herda o seguro do Carro: 200 x 3 x 1,05 = 630,00",
+                eletrico.CalcularAluguel(3) == 630.00m);
+            Console.WriteLine();
+
+            Console.WriteLine("--- Bateria (composição) ---");
+            Verificar("Bateria começa com 100% de carga", eletrico.CargaBateriaPercentual == 100);
+            eletrico.ConsumirBateria(70);
+            Verificar("Consumir 70% deixa a carga em 30%", eletrico.CargaBateriaPercentual == 30);
+            string recarga = eletrico.Recarregar();
+            Console.WriteLine(recarga);
+            Verificar("Recarregar volta a 100% e descreve a recarga",
+                eletrico.CargaBateriaPercentual == 100 && recarga.Contains("de 30% para 100%"));
+            DeveFalhar("Consumir 0% da bateria", () => eletrico.ConsumirBateria(0));
+            DeveFalhar("Consumir mais do que a carga atual", () => eletrico.ConsumirBateria(150));
+            DeveFalhar("Carro elétrico com autonomia zero",
+                () => new CarroEletrico("E404", "ELE2B34", "Carro Teste", 200m, 4, 0));
+            patinete.AutonomiaBateriaKm = 30;
+            Verificar("Autonomia do Patinete alterada para 30 km pela Bateria", patinete.AutonomiaBateriaKm == 30);
+            Console.WriteLine();
+
+            Console.WriteLine("--- Polimorfismo por interface ---");
+            var eletricos = new List<IEletrico> { eletrico, patinete };
+            foreach (IEletrico item in eletricos)
+                item.ConsumirBateria(50);
+            foreach (IEletrico item in eletricos)
+                Console.WriteLine(item.Recarregar());
+            Verificar("A mesma chamada Recarregar() funciona para CarroEletrico e Patinete",
+                eletricos.All(e => e.CargaBateriaPercentual == 100));
+
+            string relatorio = eletrico.GerarRelatorio();
+            Verificar("Relatório do CarroEletrico tem os dados do Carro e da bateria",
+                relatorio.Contains("Tipo: Carro elétrico") && relatorio.Contains("Portas: 4") &&
+                relatorio.Contains("Autonomia da bateria: 400 km") && relatorio.Contains("Carga da bateria: 100%"));
+            Console.WriteLine();
+
+            Console.WriteLine("--- Contador de veículos ---");
+            int total = ConfiguradorSistema.TotalVeiculosCadastrados;
+            try { new CarroEletrico("E405", "ELE3C45", "Carro Teste", 200m, 4, -10); } catch (ArgumentException) { }
+            try { new CarroEletrico("E406", "ELE4D56", "Carro Teste", 200m, 0, 300); } catch (ArgumentException) { }
+            Verificar("Carros elétricos inválidos (bateria ou portas) não aumentam o contador",
+                ConfiguradorSistema.TotalVeiculosCadastrados == total);
+            new CarroEletrico("E407", "ELE5E67", "Carro Válido", 200m, 4, 300);
+            Verificar("Carro elétrico válido aumenta o contador em 1 (uma vez só)",
+                ConfiguradorSistema.TotalVeiculosCadastrados == total + 1);
+            Console.WriteLine();
+        }
+
+        // Sprint 4 - Menu de console com entrada simulada (T4.5)
+        private static void TestarSprint4Menu()
+        {
+            Console.WriteLine("##### Sprint 4: Menu de console #####");
+            Console.WriteLine();
+
+            // Cada linha é o que o usuário digitaria no console
+            string[] digitado =
+            {
+                "1", "ABC1D23", "Onix", "150", "4", "Flex",            // carro válido (V001)
+                "1", "12-ABC", "Inválido", "100", "4", "Flex",         // placa inválida: erro, menu continua
+                "7", "ELE1A23", "BYD Dolphin", "abc", "200", "4", "400", // diária digitada errado e depois corrigida (V002)
+                "2", "PAT1A23", "Xiaomi", "40", "25",                  // patinete (V003)
+                "2", "PAT9Z99", "X", "40", "0",                        // autonomia inválida
+                "3",                                                    // listagem
+                "4", "ELE1A23",                                         // consulta com relatório
+                "4", "ZZZ9Z99",                                         // placa não cadastrada
+                "5", "ABC1D23", "3",                                    // aluguel do carro
+                "5", "PAT1A23", "3",                                    // aluguel do patinete
+                "6", "ABC1D23", "",                                     // manutenção geral
+                "6", "ABC1D23", "Pneu",                                 // manutenção com peça
+                "8", "PAT1A23", "60",                                   // uso da bateria
+                "9", "PAT1A23",                                         // recarga
+                "9", "ABC1D23",                                         // recarga em carro comum
+                "10",                                                   // relatórios
+                "99",                                                   // opção inválida
+                "0"
+            };
+
+            var servico = new ServicoVeiculos();
+            var saida = new StringWriter();
+            new MenuConsole(servico, new StringReader(string.Join(Environment.NewLine, digitado)), saida).Executar();
+            string texto = saida.ToString();
+
+            Verificar("Cadastra carro, carro elétrico e patinete pelo menu", servico.Veiculos.Count == 3);
+            Verificar("IDs sequenciais sem buraco depois dos cadastros recusados (V001, V002, V003)",
+                servico.Veiculos.Select(v => v.Identificador).SequenceEqual(new[] { "V001", "V002", "V003" }));
+            Verificar("Tipos cadastrados: Carro, Carro elétrico e Patinete",
+                servico.Veiculos[0] is Carro && servico.Veiculos[1] is CarroEletrico && servico.Veiculos[2] is Patinete);
+            Verificar("Placa inválida mostra o erro e o menu continua", texto.Contains("Erro: A placa '12-ABC' é inválida"));
+            Verificar("Valor não numérico pede para digitar de novo", texto.Contains("Digite um valor numérico"));
+            Verificar("Autonomia inválida mostra o erro da bateria",
+                texto.Contains("Erro: A autonomia da bateria deve ser maior que zero (km)."));
+            Verificar("Listagem mostra os 3 veículos", texto.Contains("Veículos cadastrados: 3"));
+            Verificar("Consulta por placa exibe o relatório do veículo",
+                texto.Contains("=== Relatório do veículo ELE1A23 ===") && texto.Contains("Autonomia da bateria: 400 km"));
+            Verificar("Consulta de placa não cadastrada informa que não existe",
+                texto.Contains("Nenhum veículo cadastrado com a placa 'ZZZ9Z99'."));
+            Verificar("Simulação polimórfica: carro 472,50 e patinete 108,00 por 3 dias",
+                texto.Contains($"R$ {472.50m:F2}") && texto.Contains($"R$ {108.00m:F2}"));
+            Verificar("Total com taxa de serviço de 10%: 519,75 e 118,80",
+                texto.Contains($"R$ {519.75m:F2}") && texto.Contains($"R$ {118.80m:F2}"));
+            Verificar("Manutenção geral e com peça (sobrecarga)",
+                texto.Contains("Manutenção geral realizada") && texto.Contains("Pneu"));
+            Verificar("Uso da bateria do patinete deixa a carga em 40%", texto.Contains("Carga atual: 40%."));
+            Verificar("Recarga do patinete vai de 40% para 100%", texto.Contains("recarregada de 40% para 100%"));
+            Verificar("Recarga em carro comum é recusada",
+                texto.Contains("Erro: O veículo ABC1D23 (Carro) não é elétrico."));
+            Verificar("Relatórios mostram a frota e os 3 veículos",
+                texto.Contains("=== Relatório da frota") &&
+                texto.Contains("=== Relatório do veículo ABC1D23 ===") &&
+                texto.Contains("=== Relatório do veículo PAT1A23 ==="));
+            Verificar("Opção inválida é avisada", texto.Contains("Opção inválida."));
+            Verificar("Opção 0 encerra o menu", texto.TrimEnd().EndsWith("Até logo!"));
+            Verificar("ObterImprimiveis devolve a frota e os 3 veículos", servico.ObterImprimiveis().Count == 4);
+
+            var saidaEncerrada = new StringWriter();
+            new MenuConsole(new ServicoVeiculos(), new StringReader("1\nABC1D23"), saidaEncerrada).Executar();
+            Verificar("Fim da entrada no meio de um cadastro encerra o menu sem erro",
+                saidaEncerrada.ToString().Contains("Entrada encerrada."));
             Console.WriteLine();
         }
 
