@@ -160,10 +160,16 @@ classDiagram
         +ServicoVeiculos(nomeFrota)
         +IReadOnlyList~Veiculo~ Veiculos
         +CadastrarCarro(placa, modelo, valorBaseDiaria, quantidadePortas, tipoCombustivel) Carro
+        +CadastrarCarroEletrico(placa, modelo, valorBaseDiaria, quantidadePortas, autonomiaBateriaKm) CarroEletrico
         +CadastrarPatinete(placa, modelo, valorBaseDiaria, autonomiaBateriaKm) Patinete
         +BuscarPorPlaca(placa) Veiculo
         +SimularAluguel(placa, dias)
         +RealizarManutencao(placa, pecaSubstituida) string
+        +UsarBateria(placa, percentual) string
+        +RecarregarBateria(placa) string
+        +ObterImprimiveis() IReadOnlyList~IImprimivel~
+        -ObterVeiculo(placa) Veiculo
+        -ObterEletrico(placa) IEletrico
     }
 
     class MenuConsole {
@@ -194,6 +200,8 @@ classDiagram
     Locacao ..> CNH : valida a validade
     ServicoVeiculos "1" *-- "1" Frota : composição
     MenuConsole --> ServicoVeiculos : usa
+    ServicoVeiculos ..> IEletrico : uso e recarga da bateria
+    ServicoVeiculos ..> IImprimivel : relatórios
 ```
 
 ## Legenda
@@ -204,8 +212,8 @@ classDiagram
 | `$` | Membro estático |
 | `*` (depois do nome) | Membro abstrato |
 | `<<abstract>>`, `<<interface>>`, `<<sealed>>`, `<<static>>` | Classe abstrata, interface, classe selada, classe estática |
-| `<|--` | Herança |
-| `<|..` | Implementação de interface |
+| `<\|--` | Herança |
+| `<\|..` | Implementação de interface |
 | `o--` (losango vazio) | Agregação: a parte existe independentemente do todo |
 | `*--` (losango cheio) | Composição: a parte é criada pelo todo e não existe sem ele |
 | `-->` | Associação |
@@ -225,7 +233,7 @@ classDiagram
 - **Composição — `Motorista` ◆ `CNH`:** a `CNH` é criada dentro do construtor de `Motorista`, a partir dos dados recebidos, e não pode ser trocada por fora. O construtor da `CNH` é `internal`, indicando que ela não deve ser criada de forma independente.
 - **Associação — `Locacao` → `Motorista` e `Veiculo`:** a locação referencia um motorista e um veículo que existem independentemente dela. Ao ser criada, rejeita motorista com CNH vencida na data de retirada.
 - **Membros estáticos — `ConfiguradorSistema`:** classe estática com a taxa de serviço e o contador de veículos, compartilhados por todo o sistema. `Carro` e `Patinete` registram cada veículo no fim do próprio construtor, depois de todas as validações (Sprint 3), e `Locacao` usa a taxa no cálculo do valor total.
-- **Menu de console — `Services/`:** `ServicoVeiculos` cria e mantém a própria `Frota` (composição), gera os identificadores (o número só avança depois que o veículo entra na frota) e concentra as operações. `MenuConsole` só lê e exibe, usando `TextReader` e `TextWriter` para poder ser testado sem o teclado. O `Program.cs` apenas inicializa: `dotnet run` abre o menu e `dotnet run -- --testes` executa os testes.
+- **Menu de console — `Services/`:** `ServicoVeiculos` cria e mantém a própria `Frota` (composição), gera os identificadores (o número só avança depois que o veículo entra na frota) e concentra as operações. Para usar ou recarregar a bateria, verifica se o veículo é `IEletrico` e recusa os que não são; para os relatórios, monta uma lista de `IImprimivel` com a frota e os veículos. `MenuConsole` só lê e exibe as 10 opções (cadastro de carro, patinete e carro elétrico, listagem, consulta, aluguel, manutenção, uso e recarga da bateria e relatórios), usando `TextReader` e `TextWriter` para poder ser testado sem o teclado. O `Program.cs` apenas inicializa: `dotnet run` abre o menu e `dotnet run -- --testes` executa os testes.
 
 ## Situação das classes
 
@@ -243,5 +251,5 @@ classDiagram
 | `IEletrico` | 4 | Implementada (T4.3, PR #62) |
 | `CarroEletrico` | 4 | Implementada (T4.3, PR #62) |
 | `Bateria` | 4 | Implementada (T4.3, PR #62) |
-| `ServicoVeiculos` | 4 | Implementada (T4.5 parte 1, PR #59) |
-| `MenuConsole` | 4 | Parte 1 implementada (cadastro, consulta, aluguel e manutenção, PR #59); recarga e relatórios em andamento (T4.5 parte 2) |
+| `ServicoVeiculos` | 4 | Implementada (T4.5, PRs #59 e #64) |
+| `MenuConsole` | 4 | Implementada (T4.5, PRs #59 e #64) |

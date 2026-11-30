@@ -12,10 +12,10 @@ Backlog priorizado, derivado dos requisitos funcionais RF01 a RF10 do enunciado.
 | PBI-06 | RF02 | `Carro` e `Patinete` (herança, `sealed`) | Alta | PBI-01 | 3 | 6h | ✔️ Concluído |
 | PBI-07 | RF05 | `CalcularAluguel(int dias)` polimórfico | Alta | PBI-06 | 3 | 6h | ✔️ Concluído |
 | PBI-08 | RF06 | Manutenção (sobrecarga de `RealizarManutencao`) | Média | PBI-06 | 3 | 4h | ✔️ Concluído |
-| PBI-09 | RF08 | `IImprimivel` e relatórios | Média | PBI-06 | 4 | 5h | 🔄 Em andamento |
-| PBI-10 | RF09 | `IEletrico` e `CarroEletrico` | Média | PBI-06 | 4 | 5h | 🔄 Em andamento |
-| PBI-11 | RF10 | Menu de console (cadastro e consulta) | Alta | PBI-01 a PBI-10 | 4 | 8h | 🔄 Em andamento |
-| PBI-12 | — | `Veiculo` abstrato, integração e testes finais | Alta | PBI-06 a PBI-10 | 4 | 6h | 🔄 Em andamento |
+| PBI-09 | RF08 | `IImprimivel` e relatórios | Média | PBI-06 | 4 | 5h | ✔️ Concluído |
+| PBI-10 | RF09 | `IEletrico` e `CarroEletrico` | Média | PBI-06 | 4 | 5h | ✔️ Concluído |
+| PBI-11 | RF10 | Menu de console (cadastro e consulta) | Alta | PBI-01 a PBI-10 | 4 | 8h | ✔️ Concluído |
+| PBI-12 | — | `Veiculo` abstrato, integração e testes finais | Alta | PBI-06 a PBI-10 | 4 | 6h | ✔️ Concluído |
 
 ## Critérios de priorização
 
@@ -54,4 +54,7 @@ Backlog priorizado, derivado dos requisitos funcionais RF01 a RF10 do enunciado.
 | 29/11/2026 | PBI-11: menu de console, parte 1, integrado na `main` (PR #59) | Cadastro, listagem, consulta por placa, simulação de aluguel e manutenção. Recarga e relatórios ficam na parte 2 da T4.5. |
 | 29/11/2026 | PBI-10 em andamento: `IEletrico`, `Bateria` e `CarroEletrico` integrados na `main` (PR #62) | Entrega da T4.3. O item será concluído com os testes dos veículos elétricos (T4.6), como nas sprints anteriores. |
 | 29/11/2026 | Diagrama de classes final atualizado com `IEletrico`, `CarroEletrico`, `Bateria` e `Services/` | Entrega da T4.7. |
-| --/--/2026 | _(registrar as próximas alterações)_ | |
+| 29/11/2026 | PBI-09 e PBI-11: recarga e relatórios no menu, com `List<IImprimivel>` (PR #64) | Entrega da parte 2 da T4.5. |
+| 29/11/2026 | README e roteiro da apresentação (PR #66) | Entrega da T4.8. |
+| 29/11/2026 | PBI-09 a PBI-12 concluídos: testes finais da Sprint 4 (PRs #67 e #68, 134 aprovados, 0 reprovados) | Entrega da T4.6. Todos os itens do backlog (PBI-01 a PBI-12) estão concluídos. |
+| 29/11/2026 | Diagrama de classes final com as operações de bateria e relatórios do `ServicoVeiculos` | Fechamento da T4.7. |
