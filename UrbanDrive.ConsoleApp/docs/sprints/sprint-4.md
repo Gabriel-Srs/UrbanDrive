@@ -206,7 +206,9 @@ A saída completa está em [`docs/evidencias/sprint-4-testes-finais.txt`](../evi
 | PBI-11: aluguel, manutenção, recarga e relatórios | Simulação polimórfica e total com taxa; manutenção com e sem peça; uso e recarga da bateria; relatórios |
 | PBI-11: dados inválidos não encerram o programa | Placa inválida; valor não numérico; autonomia inválida; opção inválida; fim da entrada |
 
-**Quadro do GitHub Projects ao final da sprint:** **[completar]** print final do quadro, com todas as tarefas em "Concluído".
+**Quadro do GitHub Projects ao final da sprint (29/11):** as colunas Backlog, Sprint Atual e Em andamento estão vazias, e os 56 itens (requisitos, tarefas e PRs) estão em "Concluído".
+
+![Quadro da Sprint 4 ao final](../../imagens/sprint4-quadro-final.png)
 
 ## H. Retrospectiva
 
