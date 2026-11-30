@@ -3,7 +3,7 @@
 **Grupo:** Gabriel Soares e Samuel Elias
 **Repositório:** https://github.com/Gabriel-Srs/UrbanDrive
 
-> **Rascunho (29/11/2026).** Os trechos marcados com **[completar]** dependem das tarefas que ainda estão em andamento na Sprint 4 (T4.3, T4.5, T4.6 e T4.8) e devem ser preenchidos pelos dois integrantes antes da entrega.
+> **Rascunho (29/11/2026).** O código da Sprint 4 (T4.1 a T4.5) já está integrado na `main`. Os trechos marcados com **[completar]** dependem dos testes finais (T4.6), da documentação (T4.8) e do fechamento da sprint (T4.9), e devem ser preenchidos pelos dois integrantes antes da entrega.
 
 ## 1. Visão geral
 
@@ -39,7 +39,10 @@ O UrbanDrive é um sistema de console em C# (.NET 9) para uma empresa de mobilid
 - `IImprimivel` em todos os veículos, `Frota` e `Locacao`, com o método `DetalhesRelatorio()` sobrescrito por cada subclasse.
 - Testes movidos do `Program.cs` para `Testes/TestesUrbanDrive.cs`; `dotnet run -- --testes` executa os testes.
 - Menu de console com `ServicoVeiculos` (regra) separado de `MenuConsole` (leitura e exibição), com entrada e saída injetadas para testes.
-- **[completar]** `IEletrico` e `CarroEletrico` (T4.3), recarga e relatórios no menu (T4.5, parte 2) e testes finais (T4.6).
+- `IEletrico` (autonomia, carga, `ConsumirBateria()` e `Recarregar()`) implementada por `Patinete` e pelo novo `CarroEletrico`, que herda de `Carro` (herança em dois níveis). As regras da bateria ficam na classe `Bateria`, criada por cada veículo elétrico (composição), sem duplicar validações (T4.3, PR #62).
+- Menu completo: cadastro de carro, patinete e carro elétrico, listagem, consulta por placa com o relatório do veículo, simulação de aluguel, manutenção com e sem peça, uso e recarga da bateria (recusados para veículos não elétricos) e relatórios da frota e dos veículos por meio de uma lista de `IImprimivel` (T4.5, PRs #59 e #64).
+- Diagrama de classes final e backlog atualizados a cada entrega (T4.7, PRs #60 e #63).
+- **[completar]** testes finais (T4.6).
 
 ## 3. Principais decisões
 
@@ -54,7 +57,11 @@ O UrbanDrive é um sistema de console em C# (.NET 9) para uma empresa de mobilid
 | Testes em uma classe própria, executados com `--testes` | Sem dependência de framework de testes; o `Program.cs` fica só com a inicialização. |
 | Serviço separado do menu, com `TextReader`/`TextWriter` injetados | A regra de negócio não fica na aplicação de console, e o menu pode ser testado com digitação simulada. |
 | Um único projeto com pastas por responsabilidade | Mantém a forma de executar das sprints anteriores e separa `Models`, `Interfaces`, `Services` e `Testes`. |
-| **[completar]** decisões da T4.3 (`IEletrico`, `CarroEletrico`) | |
+| Classe `Bateria` em composição com `Patinete` e `CarroEletrico` | `Patinete` é `sealed` e herda de `Veiculo`, e `CarroEletrico` herda de `Carro`, então não há uma classe-base comum para os dois. A `Bateria` concentra a validação da autonomia, a carga e a recarga, e cada veículo apenas delega a ela. |
+| `CarroEletrico` herda de `Carro`, com combustível fixo em "Elétrico" | Reaproveita portas, combustível, o acréscimo de seguro no aluguel e as linhas do relatório do `Carro`. |
+| Bateria do `CarroEletrico` criada nos argumentos do construtor `this(...)` | Assim a bateria é validada antes do construtor de `Carro`, que registra o veículo no contador. Um carro elétrico inválido não é contado, o mesmo cuidado da Sprint 3. |
+| `Recarregar()` retorna `string` e não escreve no `Console` | Mantém a regra de negócio separada da interface, como em `GerarRelatorio()`, e permite testar o retorno. |
+| Identificador do menu só avança depois que o veículo entra na frota | Um cadastro recusado (placa inválida ou repetida, bateria inválida) não deixa buraco na sequência V001, V002… Problema encontrado na revisão do PR #59. |
 
 ## 4. Dificuldades encontradas
 
@@ -76,8 +83,8 @@ O UrbanDrive é um sistema de console em C# (.NET 9) para uma empresa de mobilid
 | RF05 — Locação | `Locacao`, `CalcularAluguel` | `TestarSprint2Locacao`, `TestarSprint3Aluguel` |
 | RF06 — Manutenção | `RealizarManutencao` (sobrecarga) | `TestarSprint3Manutencao` |
 | RF07 — Configuração | `ConfiguradorSistema` | `TestarSprint2ConfiguradorSistema` |
-| RF08 — Relatórios | `IImprimivel` | `TestarSprint4Imprimivel` |
-| RF09 — Elétricos | **[completar]** `IEletrico`, `CarroEletrico` | **[completar]** |
+| RF08 — Relatórios | `IImprimivel`; opções 4 e 10 do menu | `TestarSprint4Imprimivel` |
+| RF09 — Elétricos | `IEletrico`, `Bateria`, `CarroEletrico`, `Patinete`; opções 8 e 9 do menu | **[completar]** testes dos elétricos (T4.6) |
 | RF10 — Consulta e apresentação | `MenuConsole`, `ServicoVeiculos` | **[completar]** testes do menu (T4.6) |
 
 ## 6. Uso de ferramentas e fontes externas
