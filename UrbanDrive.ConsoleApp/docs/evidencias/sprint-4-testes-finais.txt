@@ -1,0 +1,272 @@
+Saída do 'dotnet run -- --testes' em 29/11/2026, branch test/sprint-4-final (Sprint 4)
+
+=== UrbanDrive - Testes ===
+
+##### Sprint 1: Veiculo #####
+
+--- Criação de objetos válidos ---
+ID: V001 | Modelo: Fiat Mobi | Placa: ABC1234 | Diária: R$ 90.00
+[Carro] ID: V002 | Modelo: Chevrolet Onix | Placa: BRA2E19 | Diária: R$ 120.00 | Portas: 4 | Combustível: Flex
+
+--- Normalização e alteração válida ---
+[OK] Placa ' abc-1234 ' é armazenada como 'ABC1234': ok
+[OK] Placa Mercosul 'bra2e19' é armazenada como 'BRA2E19': ok
+[OK] Reajuste da diária para 95,50 é aceito: ok
+
+--- Validações (devem ser rejeitadas) ---
+[OK] Placa vazia: A placa não pode ser nula ou vazia.
+[OK] Placa nula: A placa não pode ser nula ou vazia.
+[OK] Placa só com espaços: A placa não pode ser nula ou vazia.
+[OK] Placa fora do padrão: A placa '12-ABC' é inválida. Use o padrão antigo (ABC-1234) ou Mercosul (ABC1D23).
+[OK] Identificador vazio: O identificador não pode ser nulo ou vazio.
+[OK] Modelo vazio: O modelo não pode ser nulo ou vazio.
+[OK] Diária zero: O valor-base da diária deve ser maior que zero.
+[OK] Diária negativa: O valor-base da diária deve ser maior que zero.
+[OK] Alterar modelo para vazio: O modelo não pode ser nulo ou vazio.
+[OK] Alterar diária para negativa: O valor-base da diária deve ser maior que zero.
+[OK] Carro sem portas: A quantidade de portas deve ser maior que zero.
+[OK] Carro com placa vazia (validação herdada): A placa não pode ser nula ou vazia.
+
+##### Sprint 2: ConfiguradorSistema #####
+
+--- Contador de veículos (estático) ---
+Veículos cadastrados até agora: 1
+[OK] Criar 2 veículos válidos (Carro e Patinete) aumenta o contador em 2: ok
+[OK] Criar veículo com placa vazia é rejeitado: A placa não pode ser nula ou vazia.
+[OK] Veículo rejeitado não aumenta o contador: ok
+Veículos cadastrados agora: 3
+
+--- Taxa de serviço (estática e compartilhada) ---
+[OK] Taxa começa com o valor padrão de 10%: ok
+[OK] Alterar a taxa para 15% é aceito: ok
+[OK] Taxa negativa (-0,10) é rejeitada: A taxa de serviço deve estar entre 0 e 1 (ex.: 0,10 para 10%).
+[OK] Taxa acima de 100% (1,50) é rejeitada: A taxa de serviço deve estar entre 0 e 1 (ex.: 0,10 para 10%).
+[OK] Após as tentativas inválidas, a taxa continua em 15%: ok
+Taxa restaurada para 10%.
+
+##### Sprint 2: Frota #####
+
+--- Criação e adição de veículos ---
+Frota: Frota Centro | Veículos: 2
+  ID: F001 | Modelo: VW Gol | Placa: JKL2345 | Diária: R$ 95.00
+  [Carro] ID: F002 | Modelo: Fiat Argo | Placa: MNO6P78 | Diária: R$ 115.00 | Portas: 4 | Combustível: Flex
+[OK] Frota com 2 veículos adicionados: ok
+[OK] Busca por placa 'jkl2345' encontra o Gol: ok
+
+--- Validações (devem ser rejeitadas) ---
+[OK] Frota com nome vazio: O nome da frota não pode ser nulo ou vazio.
+[OK] Adicionar veículo nulo: O veículo não pode ser nulo.
+[OK] Adicionar o mesmo veículo duas vezes: Já existe um veículo com a placa JKL2345 na frota Frota Centro.
+[OK] Adicionar outro veículo com placa repetida: Já existe um veículo com a placa JKL2345 na frota Frota Centro.
+[OK] Após as tentativas inválidas, a frota continua com 2 veículos: ok
+[OK] A lista exposta é somente leitura: ok
+
+--- Remoção (agregação) ---
+[OK] Remover o Gol da frota retorna true: ok
+[OK] Frota fica com 1 veículo: ok
+[OK] Remover placa inexistente retorna false: ok
+[OK] O Gol continua existindo e utilizável fora da frota: ok
+[OK] O Gol removido pode ser adicionado a outra frota: ok
+  ID: F001 | Modelo: VW Gol | Placa: JKL2345 | Diária: R$ 99.00
+
+##### Sprint 2: Motorista e CNH #####
+
+--- T2.1 - Motorista e CNH ---
+[OK] Motorista possui CNH válida: ok
+[OK] CNH com número de 10 dígitos: O número da CNH deve conter exatamente 11 dígitos.
+[OK] CNH com número de 12 dígitos: O número da CNH deve conter exatamente 11 dígitos.
+[OK] CNH com letra no número: O número da CNH deve conter exatamente 11 dígitos.
+[OK] CNH com categoria vazia: A categoria da CNH não pode ser vazia.
+[OK] Categoria da CNH é B: ok
+Número da CNH: 12345678901
+Quantidade de dígitos: 11
+[OK] Número da CNH possui 11 dígitos: ok
+
+##### Sprint 2: Locacao (integração) #####
+
+--- Locação com veículo buscado na frota ---
+[OK] Veículo encontrado na frota pela placa: ok
+Locação | Motorista: Maria Souza | Placa: QRS1234 | Dias: 3 | Total: R$ 330.00
+[OK] A locação referencia o mesmo motorista (associação): ok
+[OK] A locação referencia o mesmo veículo da frota (associação): ok
+[OK] Total com taxa padrão: 3 dias x R$ 100,00 x 1,10 = R$ 330,00: ok
+
+--- Taxa compartilhada (ConfiguradorSistema) ---
+[OK] Com taxa de 20%, a mesma locação passa a custar R$ 360,00: ok
+[OK] Com a taxa restaurada para 10%, o total volta a R$ 330,00: ok
+
+--- Locação de um Carro (herança) ---
+Locação | Motorista: Maria Souza | Placa: TUV5W67 | Dias: 2 | Total: R$ 346.50
+[OK] Total do Carro: 2 dias x R$ 150,00 x 1,05 x 1,10 = R$ 346,50: ok
+[OK] O mesmo motorista pode ter mais de uma locação: ok
+
+--- Validade da CNH ---
+[OK] Motorista com CNH vencida na data de retirada: A CNH do motorista está vencida na data de retirada.
+[OK] Retirada no último dia de validade da CNH é aceita: ok
+
+--- Validações (devem ser rejeitadas) ---
+[OK] Locação com motorista nulo: O motorista não pode ser nulo.
+[OK] Locação com veículo nulo: O veículo não pode ser nulo.
+[OK] Locação com 0 dias: A quantidade de dias deve ser maior que zero.
+[OK] Locação com dias negativos: A quantidade de dias deve ser maior que zero.
+
+##### Sprint 3: CalcularAluguel (polimorfismo) #####
+
+--- Regra de cada tipo ---
+[OK] Regra base de Veiculo: R$ 100,00 x 3 dias = R$ 300,00: ok
+[OK] Carro: R$ 100,00 x 3 dias x 1,05 (seguro) = R$ 315,00: ok
+[OK] Patinete: R$ 40,00 x 2 dias = R$ 80,00 (sem desconto): ok
+[OK] Patinete: R$ 40,00 x 3 dias x 0,90 = R$ 108,00 (desconto a partir de 3 dias): ok
+[OK] Patinete: R$ 40,00 x 4 dias x 0,90 = R$ 144,00: ok
+
+--- Polimorfismo: a mesma chamada em uma lista de Veiculo ---
+  VeiculoTeste | 3 dias | R$ 300.00
+[OK] VeiculoTeste na lista calcula R$ 300.00: ok
+  Carro    | 3 dias | R$ 315.00
+[OK] Carro na lista calcula R$ 315.00: ok
+  Patinete | 3 dias | R$ 108.00
+[OK] Patinete na lista calcula R$ 108.00: ok
+
+--- Validação herdada de dias ---
+[OK] Carro com 0 dias: A quantidade de dias deve ser maior que zero.
+[OK] Carro com dias negativos: A quantidade de dias deve ser maior que zero.
+[OK] Patinete com 0 dias: A quantidade de dias deve ser maior que zero.
+[OK] Patinete com dias negativos: A quantidade de dias deve ser maior que zero.
+
+--- Locação usa o cálculo de cada tipo ---
+Locação | Motorista: Ana Costa | Placa: CCC3C33 | Dias: 4 | Total: R$ 158.40
+[OK] Locação de Patinete: R$ 144,00 x 1,10 (taxa) = R$ 158,40: ok
+Locação | Motorista: Ana Costa | Placa: BBB2B22 | Dias: 3 | Total: R$ 346.50
+[OK] Locação de Carro: R$ 315,00 x 1,10 (taxa) = R$ 346,50: ok
+
+##### Sprint 3: RealizarManutencao (sobrecarga) #####
+
+  RealizarManutencao():          Manutenção geral realizada no veículo DDD4D44.
+  RealizarManutencao("bateria"): Manutenção realizada no veículo EEE5E55: bateria substituída.
+[OK] Versão sem parâmetro descreve a manutenção com a placa: ok
+[OK] Versão com peça inclui a peça substituída: ok
+[OK] Peça vazia: A peça substituída não pode ser nula ou vazia.
+[OK] Peça só com espaços: A peça substituída não pode ser nula ou vazia.
+[OK] Peça nula: A peça substituída não pode ser nula ou vazia.
+
+##### Sprint 3: Patinete (herança e sealed) #####
+
+[Patinete] ID: P001 | Modelo: Xiaomi Scooter 4 | Placa: FFF6789 | Diária: R$ 40.00 | Autonomia: 35 km | Carga: 100%
+[OK] Patinete é sealed (nenhuma classe pode herdar dela): ok
+[OK] Patinete é um Veiculo (herança): ok
+[OK] Construtor com base(...) inicializa a placa normalizada: ok
+[OK] Autonomia da bateria é 35 km: ok
+[OK] Autonomia zero: A autonomia da bateria deve ser maior que zero (km).
+[OK] Autonomia negativa: A autonomia da bateria deve ser maior que zero (km).
+[OK] Alterar autonomia para zero: A autonomia da bateria deve ser maior que zero (km).
+[OK] Patinete com placa inválida (validação herdada): A placa '12-ABC' é inválida. Use o padrão antigo (ABC-1234) ou Mercosul (ABC1D23).
+
+--- Contador não conta veículo rejeitado pela subclasse (T3.5) ---
+[OK] Carro com 0 portas: A quantidade de portas deve ser maior que zero.
+[OK] Patinete com autonomia 0: A autonomia da bateria deve ser maior que zero (km).
+[OK] Carro e Patinete rejeitados não aumentam o contador: ok
+[OK] Patinete válido aumenta o contador em 1: ok
+
+##### Sprint 4: Veiculo abstrata #####
+
+[OK] Veiculo é abstrata (new Veiculo(...) não compila): ok
+[OK] Carro e Patinete continuam sendo Veiculo: ok
+[OK] Validação herdada continua valendo (placa inválida no Carro): A placa 'XX-1' é inválida. Use o padrão antigo (ABC-1234) ou Mercosul (ABC1D23).
+
+##### Sprint 4: IImprimivel #####
+
+[OK] Tipo é um membro abstrato de Veiculo: ok
+[OK] Tipo de cada subclasse: Carro e Patinete: ok
+=== Relatório do veículo NNN4N44 ===
+Tipo: Carro
+Identificador: R401
+Modelo: VW Polo
+Diária: R$ 130.00
+Portas: 4
+Combustível: Flex
+Aluguel de 1 dia (com seguro de 5%): R$ 136.50
+
+=== Relatório do veículo PPP6P66 ===
+Tipo: Patinete
+Identificador: R402
+Modelo: Segway Ninebot
+Diária: R$ 45.00
+Autonomia da bateria: 40 km
+Carga da bateria: 100%
+Desconto: 10% a partir de 3 dias
+
+=== Relatório da frota Frota Relatórios ===
+Veículos: 2
+  [Carro] ID: R401 | Modelo: VW Polo | Placa: NNN4N44 | Diária: R$ 130.00 | Portas: 4 | Combustível: Flex
+  [Patinete] ID: R402 | Modelo: Segway Ninebot | Placa: PPP6P66 | Diária: R$ 45.00 | Autonomia: 40 km | Carga: 100%
+
+=== Relatório da locação ===
+Motorista: Bruno Lima (CNH B, válida até 20/05/2030)
+Veículo: Carro VW Polo | Placa: NNN4N44
+Retirada: 29/11/2026 | Dias: 2
+Aluguel do veículo: R$ 273.00
+Taxa de serviço: 10%
+Total: R$ 300.30
+
+[OK] Veículos, Frota e Locacao são IImprimivel: ok
+[OK] Relatório do Carro tem tipo, placa, modelo, portas e combustível: ok
+[OK] Relatório do Patinete tem autonomia e desconto, sem portas: ok
+[OK] Relatório da Frota lista os 2 veículos: ok
+[OK] Relatório da Frota vazia informa que não há veículos: ok
+[OK] Relatório da Locacao tem motorista, placa, dias e total: ok
+
+##### Sprint 4: IEletrico e CarroEletrico #####
+
+--- Hierarquia e interface ---
+[Carro elétrico] ID: E401 | Modelo: BYD Dolphin | Placa: ELE1A23 | Diária: R$ 200.00 | Portas: 4 | Combustível: Elétrico | Autonomia: 400 km | Carga: 100%
+[Patinete] ID: E402 | Modelo: Xiaomi Pro 2 | Placa: PAT1A23 | Diária: R$ 40.00 | Autonomia: 25 km | Carga: 100%
+[OK] CarroEletrico herda de Carro (Veiculo -> Carro -> CarroEletrico): ok
+[OK] CarroEletrico e Patinete implementam IEletrico; Carro comum não: ok
+[OK] Tipo do CarroEletrico é 'Carro elétrico' e o combustível é 'Elétrico': ok
+[OK] Aluguel do CarroEletrico herda o seguro do Carro: 200 x 3 x 1,05 = 630,00: ok
+
+--- Bateria (composição) ---
+[OK] Bateria começa com 100% de carga: ok
+[OK] Consumir 70% deixa a carga em 30%: ok
+Bateria do carro elétrico ELE1A23 recarregada de 30% para 100%.
+[OK] Recarregar volta a 100% e descreve a recarga: ok
+[OK] Consumir 0% da bateria: O consumo deve estar entre 1% e a carga atual (100%).
+[OK] Consumir mais do que a carga atual: O consumo deve estar entre 1% e a carga atual (100%).
+[OK] Carro elétrico com autonomia zero: A autonomia da bateria deve ser maior que zero (km).
+[OK] Autonomia do Patinete alterada para 30 km pela Bateria: ok
+
+--- Polimorfismo por interface ---
+Bateria do carro elétrico ELE1A23 recarregada de 50% para 100%.
+Bateria do patinete PAT1A23 recarregada de 50% para 100%.
+[OK] A mesma chamada Recarregar() funciona para CarroEletrico e Patinete: ok
+[OK] Relatório do CarroEletrico tem os dados do Carro e da bateria: ok
+
+--- Contador de veículos ---
+[OK] Carros elétricos inválidos (bateria ou portas) não aumentam o contador: ok
+[OK] Carro elétrico válido aumenta o contador em 1 (uma vez só): ok
+
+##### Sprint 4: Menu de console #####
+
+[OK] Cadastra carro, carro elétrico e patinete pelo menu: ok
+[OK] IDs sequenciais sem buraco depois dos cadastros recusados (V001, V002, V003): ok
+[OK] Tipos cadastrados: Carro, Carro elétrico e Patinete: ok
+[OK] Placa inválida mostra o erro e o menu continua: ok
+[OK] Valor não numérico pede para digitar de novo: ok
+[OK] Autonomia inválida mostra o erro da bateria: ok
+[OK] Listagem mostra os 3 veículos: ok
+[OK] Consulta por placa exibe o relatório do veículo: ok
+[OK] Consulta de placa não cadastrada informa que não existe: ok
+[OK] Simulação polimórfica: carro 472,50 e patinete 108,00 por 3 dias: ok
+[OK] Total com taxa de serviço de 10%: 519,75 e 118,80: ok
+[OK] Manutenção geral e com peça (sobrecarga): ok
+[OK] Uso da bateria do patinete deixa a carga em 40%: ok
+[OK] Recarga do patinete vai de 40% para 100%: ok
+[OK] Recarga em carro comum é recusada: ok
+[OK] Relatórios mostram a frota e os 3 veículos: ok
+[OK] Opção inválida é avisada: ok
+[OK] Opção 0 encerra o menu: ok
+[OK] ObterImprimiveis devolve a frota e os 3 veículos: ok
+[OK] Fim da entrada no meio de um cadastro encerra o menu sem erro: ok
+
+
+Resultado: 134 aprovados, 0 reprovados.
