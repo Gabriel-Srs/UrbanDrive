@@ -3,7 +3,7 @@
 **Grupo:** Gabriel Soares e Samuel Elias
 **Repositório:** https://github.com/Gabriel-Srs/UrbanDrive
 
-> **Rascunho (29/11/2026).** O código, os testes finais e a documentação da Sprint 4 (T4.1 a T4.6 e T4.8) já estão integrados na `main`. Os trechos marcados com **[completar]** dependem do fechamento da sprint (T4.9), e devem ser preenchidos pelos dois integrantes antes da entrega.
+> **Rascunho (29/11/2026).** Falta só a seção 6 (uso de ferramentas e fontes externas), que será escrita pelos dois integrantes antes da entrega.
 
 ## 1. Visão geral
 
@@ -16,7 +16,7 @@ O UrbanDrive é um sistema de console em C# (.NET 9) para uma empresa de mobilid
 | 1 | 30/10 a 31/10 | Modelagem inicial e encapsulamento | PBI-01 | Concluída; testes ampliados e correções feitas em 12/11 (PR #12) | 15 aprovados |
 | 2 | 12/11 a 14/11 | Relacionamentos e membros estáticos | PBI-02 a 05 | Concluída no período | 57 aprovados |
 | 3 | 19/11 a 22/11 (concluída em 27/11) | Herança, polimorfismo e especialização | PBI-06 a 08 | Concluída 5 dias após o previsto | 88 aprovados |
-| 4 | 29/11 até a entrega | Abstração, interfaces e consolidação | PBI-09 a 12 | **[completar]** | **[completar]** |
+| 4 | 29/11 até a entrega (encerrada em 29/11) | Abstração, interfaces e consolidação | PBI-09 a 12 | Concluída; todas as tarefas executadas no dia da entrega final | 134 aprovados |
 
 ### Sprint 1 — Encapsulamento
 - `Veiculo` com atributos privados, propriedades com validação e `private set` em `Identificador` e `Placa`.
@@ -71,7 +71,8 @@ O UrbanDrive é um sistema de console em C# (.NET 9) para uma empresa de mobilid
 - **Integração:** um merge fora do fluxo de Pull Request levou marcas de conflito para a `main` na Sprint 2 (corrigido no PR #17). Na Sprint 3, PRs empilhados fizeram o GitHub fechar o PR #30 quando a branch-base foi apagada, e foi preciso abrir o #32.
 - **Ordem dos construtores com herança:** o contador estático contava objetos rejeitados pelas subclasses. O mesmo cuidado apareceu na Sprint 4, no identificador sequencial do menu, que só deve avançar depois que o veículo é aceito.
 - **Distribuição das tarefas:** na Sprint 3, três tarefas (T3.3, T3.5 e T3.6) foram redistribuídas no fim da sprint, por falta de disponibilidade. Na Sprint 4, uma implementação iniciada antes do planejamento conjunto foi revertida (PR #54) para que a sprint fosse planejada e dividida entre os dois integrantes.
-- **[completar]** dificuldades da reta final da Sprint 4.
+- **Reta final da Sprint 4:** a sprint foi executada no dia da entrega, com uma cadeia de tarefas dependentes (T4.2 → T4.3 → menu parte 2 → testes finais → diagrama final). Cada tarefa precisava ser revisada e integrada para liberar a seguinte, sem folga para imprevistos.
+- **Configuração regional:** a saída dos testes mostra os valores com vírgula ou ponto decimal, conforme a configuração do Windows de cada computador. Os testes do menu passaram a verificar os valores sem depender disso, e o roteiro da apresentação registra a diferença.
 
 ## 5. Atendimento aos requisitos
 
@@ -98,4 +99,6 @@ O UrbanDrive é um sistema de console em C# (.NET 9) para uma empresa de mobilid
 - Testes escritos a partir dos critérios de aceitação encontraram erros reais (o número da CNH não gravado e o contador com objetos rejeitados).
 - Separar a regra de negócio da interface de console facilita testar o menu e evita concentrar lógica no `Program.cs`.
 - Pull Requests pequenos, um por tarefa e saindo sempre da `main` atualizada, deixam o histórico mais claro e evitam conflitos.
-- **[completar]**
+- A revisão do colega antes do merge encontra problemas que os testes ainda não cobrem, como o identificador do menu que pulava números.
+- Classes abstratas e interfaces permitiram acrescentar `CarroEletrico` e os relatórios sem alterar o código que já usava `Veiculo`, e os testes das sprints anteriores garantiram que nada quebrou.
+- Começar a última sprint com antecedência da entrega teria dado folga para as tarefas que dependem umas das outras.
