@@ -1,4 +1,5 @@
 using System.Globalization;
+using UrbanDrive.ConsoleApp.Interfaces;
 using UrbanDrive.ConsoleApp.Models;
 
 namespace UrbanDrive.ConsoleApp.Services
@@ -55,6 +56,10 @@ namespace UrbanDrive.ConsoleApp.Services
             saida.WriteLine("4 - Consultar veículo por placa");
             saida.WriteLine("5 - Simular aluguel");
             saida.WriteLine("6 - Registrar manutenção");
+            saida.WriteLine("7 - Cadastrar carro elétrico");
+            saida.WriteLine("8 - Registrar uso da bateria");
+            saida.WriteLine("9 - Recarregar bateria");
+            saida.WriteLine("10 - Gerar relatórios");
             saida.WriteLine("0 - Sair");
         }
 
@@ -70,6 +75,10 @@ namespace UrbanDrive.ConsoleApp.Services
                     case "4": ConsultarPorPlaca(); break;
                     case "5": SimularAluguel(); break;
                     case "6": RegistrarManutencao(); break;
+                    case "7": CadastrarCarroEletrico(); break;
+                    case "8": UsarBateria(); break;
+                    case "9": RecarregarBateria(); break;
+                    case "10": GerarRelatorios(); break;
                     default: saida.WriteLine("Opção inválida."); break;
                 }
             }
@@ -90,6 +99,18 @@ namespace UrbanDrive.ConsoleApp.Services
 
             Carro carro = servico.CadastrarCarro(placa, modelo, diaria, portas, combustivel);
             saida.WriteLine($"Carro cadastrado: {carro}");
+        }
+
+        private void CadastrarCarroEletrico()
+        {
+            string placa = LerTexto("Placa");
+            string modelo = LerTexto("Modelo");
+            decimal diaria = LerDecimal("Valor da diária (R$)");
+            int portas = LerInteiro("Quantidade de portas");
+            int autonomia = LerInteiro("Autonomia da bateria (km)");
+
+            CarroEletrico carroEletrico = servico.CadastrarCarroEletrico(placa, modelo, diaria, portas, autonomia);
+            saida.WriteLine($"Carro elétrico cadastrado: {carroEletrico}");
         }
 
         private void CadastrarPatinete()
@@ -123,7 +144,7 @@ namespace UrbanDrive.ConsoleApp.Services
 
             saida.WriteLine(veiculo == null
                 ? $"Nenhum veículo cadastrado com a placa '{placa}'."
-                : veiculo.ToString());
+                : veiculo.GerarRelatorio());
         }
 
         private void SimularAluguel()
@@ -143,6 +164,32 @@ namespace UrbanDrive.ConsoleApp.Services
             string? peca = LerLinha();
 
             saida.WriteLine(servico.RealizarManutencao(placa, peca));
+        }
+
+        private void UsarBateria()
+        {
+            string placa = LerTexto("Placa");
+            int percentual = LerInteiro("Percentual de bateria usado");
+            saida.WriteLine(servico.UsarBateria(placa, percentual));
+        }
+
+        private void RecarregarBateria()
+        {
+            string placa = LerTexto("Placa");
+            saida.WriteLine(servico.RecarregarBateria(placa));
+        }
+
+        private void GerarRelatorios()
+        {
+            IReadOnlyList<IImprimivel> imprimiveis = servico.ObterImprimiveis();
+
+            for (int i = 0; i < imprimiveis.Count; i++)
+            {
+                if (i > 0)
+                    saida.WriteLine();
+
+                saida.WriteLine(imprimiveis[i].GerarRelatorio());
+            }
         }
 
         // Leitura da entrada
