@@ -74,7 +74,7 @@ Dados inválidos (placa fora do padrão, placa repetida, diária ou autonomia n�
 dotnet run --project UrbanDrive.ConsoleApp -- --testes
 ```
 
-Os testes de todas as sprints rodam em sequência e terminam com o placar `X aprovados, Y reprovados`. O programa encerra com código de saída 0 quando não há reprovados. Na versão atual: **99 aprovados, 0 reprovados**. As saídas registradas ficam em [`docs/evidencias/`](UrbanDrive.ConsoleApp/docs/evidencias/).
+Os testes de todas as sprints rodam em sequência e terminam com o placar `X aprovados, Y reprovados`. O programa encerra com código de saída 0 quando não há reprovados. Na versão atual: **134 aprovados, 0 reprovados**. As saídas registradas ficam em [`docs/evidencias/`](UrbanDrive.ConsoleApp/docs/evidencias/).
 
 ## Estrutura do repositório
 

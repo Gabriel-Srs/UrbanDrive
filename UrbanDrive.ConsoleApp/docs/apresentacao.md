@@ -33,7 +33,7 @@ Mostrar no diagrama de classes, uma sprint por vez:
 dotnet run --project UrbanDrive.ConsoleApp
 ```
 
-Digitar os dados abaixo na ordem. Os resultados esperados foram conferidos na `main`.
+Digitar os dados abaixo na ordem. Os resultados esperados foram conferidos na `main`. Os valores podem aparecer com vírgula ou ponto decimal (`R$ 472,50` ou `R$ 472.50`), conforme a configuração regional do Windows.
 
 | # | Opção | Dados | Resultado esperado | Conceito |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ Digitar os dados abaixo na ordem. Os resultados esperados foram conferidos na `m
 dotnet run --project UrbanDrive.ConsoleApp -- --testes
 ```
 
-- Mostrar o placar final, com **0 reprovados**.
+- Mostrar o placar final: **134 aprovados, 0 reprovados**.
 - Explicar que os testes estão em `Testes/TestesUrbanDrive.cs`, separados do `Program.cs`, e cobrem todas as sprints.
 - Mostrar as evidências registradas em [`docs/evidencias/`](evidencias/).
 
