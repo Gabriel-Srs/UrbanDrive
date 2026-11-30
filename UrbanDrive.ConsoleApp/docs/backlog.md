@@ -13,7 +13,7 @@ Backlog priorizado, derivado dos requisitos funcionais RF01 a RF10 do enunciado.
 | PBI-07 | RF05 | `CalcularAluguel(int dias)` polimórfico | Alta | PBI-06 | 3 | 6h | ✔️ Concluído |
 | PBI-08 | RF06 | Manutenção (sobrecarga de `RealizarManutencao`) | Média | PBI-06 | 3 | 4h | ✔️ Concluído |
 | PBI-09 | RF08 | `IImprimivel` e relatórios | Média | PBI-06 | 4 | 5h | 🔄 Em andamento |
-| PBI-10 | RF09 | `IEletrico` e `CarroEletrico` | Média | PBI-06 | 4 | 5h | ⏳ Não iniciado |
+| PBI-10 | RF09 | `IEletrico` e `CarroEletrico` | Média | PBI-06 | 4 | 5h | 🔄 Em andamento |
 | PBI-11 | RF10 | Menu de console (cadastro e consulta) | Alta | PBI-01 a PBI-10 | 4 | 8h | 🔄 Em andamento |
 | PBI-12 | — | `Veiculo` abstrato, integração e testes finais | Alta | PBI-06 a PBI-10 | 4 | 6h | 🔄 Em andamento |
 
@@ -51,4 +51,7 @@ Backlog priorizado, derivado dos requisitos funcionais RF01 a RF10 do enunciado.
 | 29/11/2026 | PBI-11 e PBI-12 em andamento: testes fora do `Program.cs` (PR #56) e `Veiculo` abstrata (PR #57) | Entrega da T4.4 e da T4.1. |
 | 29/11/2026 | PBI-09 em andamento: `IImprimivel` em veículos, `Frota` e `Locacao` (PR #58) | Entrega da T4.2. Falta exibir os relatórios no menu (T4.5). |
 | 29/11/2026 | PBI-11: menu de console, parte 1, em revisão (PR #59) | Entrega parcial da T4.5. A T4.3 (PBI-10) fica liberada com a T4.2 na `main`. |
+| 29/11/2026 | PBI-11: menu de console, parte 1, integrado na `main` (PR #59) | Cadastro, listagem, consulta por placa, simulação de aluguel e manutenção. Recarga e relatórios ficam na parte 2 da T4.5. |
+| 29/11/2026 | PBI-10 em andamento: `IEletrico`, `Bateria` e `CarroEletrico` integrados na `main` (PR #62) | Entrega da T4.3. O item será concluído com os testes dos veículos elétricos (T4.6), como nas sprints anteriores. |
+| 29/11/2026 | Diagrama de classes final atualizado com `IEletrico`, `CarroEletrico`, `Bateria` e `Services/` | Entrega da T4.7. |
 | --/--/2026 | _(registrar as próximas alterações)_ | |
