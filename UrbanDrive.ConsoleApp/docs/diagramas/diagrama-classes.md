@@ -212,8 +212,8 @@ classDiagram
 | `$` | Membro estático |
 | `*` (depois do nome) | Membro abstrato |
 | `<<abstract>>`, `<<interface>>`, `<<sealed>>`, `<<static>>` | Classe abstrata, interface, classe selada, classe estática |
-| `<|--` | Herança |
-| `<|..` | Implementação de interface |
+| `<\|--` | Herança |
+| `<\|..` | Implementação de interface |
 | `o--` (losango vazio) | Agregação: a parte existe independentemente do todo |
 | `*--` (losango cheio) | Composição: a parte é criada pelo todo e não existe sem ele |
 | `-->` | Associação |
