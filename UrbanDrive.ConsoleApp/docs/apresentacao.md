@@ -82,7 +82,8 @@ dotnet run --project UrbanDrive.ConsoleApp -- --testes
 
 | Parte | Quem |
 |---|---|
-| Abertura e Sprints 1 e 2 | Gabriel Soares |
+| Abertura (apresentação do problema e da organização do trabalho) | Samuel Elias |
+| Sprints 1 e 2 | Gabriel Soares |
 | Sprint 3 e `Veiculo` abstrata e `IImprimivel` (Sprint 4) | Gabriel Soares |
 | `IEletrico`, `Bateria` e `CarroEletrico` (Sprint 4) | Samuel Elias |
 | Demonstração no menu | Samuel Elias |

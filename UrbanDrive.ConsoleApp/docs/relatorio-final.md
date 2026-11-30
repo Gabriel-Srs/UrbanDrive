@@ -3,7 +3,7 @@
 **Grupo:** Gabriel Soares e Samuel Elias
 **Repositório:** https://github.com/Gabriel-Srs/UrbanDrive
 
-> **Rascunho (29/11/2026).** Falta só a seção 6 (uso de ferramentas e fontes externas), que será escrita pelos dois integrantes antes da entrega.
+> **Rascunho (29/11/2026).** Falta só o relato de Samuel Elias na seção 6 (uso de ferramentas e fontes externas).
 
 ## 1. Visão geral
 
@@ -91,7 +91,16 @@ O UrbanDrive é um sistema de console em C# (.NET 9) para uma empresa de mobilid
 
 ## 6. Uso de ferramentas e fontes externas
 
-**[completar pelo grupo]** O enunciado pede a indicação das fontes externas utilizadas. Registrar aqui, de acordo com a orientação do professor, as ferramentas usadas no desenvolvimento (por exemplo, o assistente de IA Claude Code, que aparece como coautor em parte dos commits) e como o grupo revisou o que foi produzido.
+Os dois integrantes usaram assistentes de inteligência artificial no desenvolvimento, principalmente nas Sprints 3 e 4. Gabriel Soares usou o Claude Code, que aparece como coautor em parte dos commits. A IA foi usada como apoio para implementar, revisar e documentar as tarefas. As decisões de projeto, a divisão do trabalho e a conferência do resultado ficaram com o grupo.
+
+**Como o resultado foi conferido:**
+- Toda alteração entrou na `main` por Pull Request revisado pelo colega, que leu o código e o testou antes do merge.
+- Cada PR foi validado com o build sem avisos, os testes automatizados sem reprovações e, no caso do menu, com a execução das opções.
+- Problemas encontrados nas revisões foram corrigidos antes do merge, como o identificador do menu que pulava números (PR #59).
+
+**Gabriel Soares:** o uso de IA foi maior nas Sprints 3 e 4. Este foi um dos projetos acadêmicos em que mais entendi como usar essa ferramenta, e consegui conferir o que foi produzido por já ter mais conhecimento de programação, adquirido nas disciplinas do curso, e de Programação Orientada a Objetos, estudada neste semestre.
+
+**Samuel Elias:** **[completar]**
 
 ## 7. Lições aprendidas
 
