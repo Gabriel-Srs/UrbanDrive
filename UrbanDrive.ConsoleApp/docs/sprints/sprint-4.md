@@ -136,6 +136,100 @@ Na `main`, em 29/11: build com 0 avisos e `dotnet run -- --testes` com **99 apro
 
 ![Quadro da Sprint 4 em andamento](../../imagens/sprint4-quadro-andamento.png)
 
+### Resultado final em 29/11/2026
+
+Todas as tarefas planejadas foram concluídas e integradas na `main` por Pull Request revisado pelo colega. A sprint foi encerrada em 29/11/2026, data da entrega final.
+
+| Item ou tarefa | Situação | Evidência | Observações |
+|---|---|---|---|
+| Planejamento | Concluído | PR #55 | Integrado na `main` no primeiro dia da sprint. |
+| T4.1 — `Veiculo` abstrata | Concluído | PR #57 (issue #37), `Models/Veiculo.cs`, `TestarSprint4VeiculoAbstrato` | Executada por Gabriel Soares. |
+| T4.2 — `IImprimivel` | Concluído | PR #58 (issue #38), `Interfaces/IImprimivel.cs`, `TestarSprint4Imprimivel` | Executada por Gabriel Soares. Os relatórios passaram a ser exibidos no menu na T4.5 (PR #64). |
+| T4.3 — `IEletrico` e `CarroEletrico` | Concluído | PR #62 (issue #39), `Interfaces/IEletrico.cs`, `Models/Bateria.cs`, `Models/CarroEletrico.cs`, `TestarSprint4Eletrico` | Executada por Samuel Elias. **Decisão tomada na tarefa:** a classe `Bateria`, que não estava no planejamento, foi criada para concentrar as regras da bateria sem duplicá-las em `Patinete` e `CarroEletrico` (o planejamento deixava o desenho da interface para o responsável da T4.3). |
+| T4.4 — Testes fora do `Program.cs` | Concluído | PR #56 (issue #40), `Testes/TestesUrbanDrive.cs` | Executada por Gabriel Soares. |
+| T4.5 — Menu de console | Concluído | PRs #59 e #64 (issue #41), `Services/` | Executada por Samuel Elias, em duas partes, como previsto na ordem de integração. Na revisão do #59, o identificador sequencial foi corrigido para só avançar depois que o veículo entra na frota. |
+| T4.6 — Testes finais | Concluído | PRs #67 e #68 (issue #42), `TestarSprint4Eletrico`, `TestarSprint4Menu`, [evidência](../evidencias/sprint-4-testes-finais.txt) | Executada por Samuel Elias. 35 cenários novos, incluindo o menu com digitação simulada. Total do projeto: **134 aprovados, 0 reprovados**, build com 0 avisos. |
+| T4.7 — Diagrama e backlog | Concluído | PRs #60, #63 e #69 (issue #43), [diagrama-classes.md](../diagramas/diagrama-classes.md), [backlog.md](../backlog.md) | Executada por Gabriel Soares, em três PRs, acompanhando cada entrega. PBI-09 a PBI-12 concluídos. |
+| T4.8 — README e roteiro | Concluído | PR #66 (issue #44), [README](../../../README.md), [apresentacao.md](../apresentacao.md) | Executada por Samuel Elias. |
+| T4.9 — Resultado, retrospectiva e relatório final | Concluído | PRs #61, #65, #68 e este documento (issue #45), [relatorio-final.md](../relatorio-final.md) | Em conjunto. O relatório foi preenchido aos poucos, conforme cada tarefa entrava na `main`. |
+
+**Requisitos fechados nesta sprint:** RF08 (issue #9), RF09 (issue #10) e RF10 (issue #11).
+
+### Evidências
+
+**Polimorfismo por interface (`IEletrico`):** a mesma chamada `Recarregar()` em uma lista de `IEletrico`:
+
+```text
+--- Polimorfismo por interface ---
+Bateria do carro elétrico ELE1A23 recarregada de 50% para 100%.
+Bateria do patinete PAT1A23 recarregada de 50% para 100%.
+[OK] A mesma chamada Recarregar() funciona para CarroEletrico e Patinete: ok
+[OK] Relatório do CarroEletrico tem os dados do Carro e da bateria: ok
+```
+
+**Relatórios (`IImprimivel`):** cada tipo acrescenta os próprios dados às linhas comuns de `Veiculo`:
+
+```text
+=== Relatório do veículo PPP6P66 ===
+Tipo: Patinete
+Identificador: R402
+Modelo: Segway Ninebot
+Diária: R$ 45.00
+Autonomia da bateria: 40 km
+Carga da bateria: 100%
+Desconto: 10% a partir de 3 dias
+```
+
+**Menu de console com digitação simulada** (trecho):
+
+```text
+[OK] IDs sequenciais sem buraco depois dos cadastros recusados (V001, V002, V003): ok
+[OK] Simulação polimórfica: carro 472,50 e patinete 108,00 por 3 dias: ok
+[OK] Recarga em carro comum é recusada: ok
+[OK] Relatórios mostram a frota e os 3 veículos: ok
+```
+
+A saída completa está em [`docs/evidencias/sprint-4-testes-finais.txt`](../evidencias/sprint-4-testes-finais.txt). O separador decimal (vírgula ou ponto) depende da configuração regional do Windows; os testes verificam os valores sem depender dele.
+
+**Relação entre critérios de aceitação e cenários testados:**
+
+| Critério | Cenário(s) que comprovam |
+|---|---|
+| PBI-12: `Veiculo` abstrata e validações herdadas | Veiculo é abstrata; Carro e Patinete continuam sendo Veiculo; placa inválida no Carro |
+| PBI-12: testes das Sprints 1 a 3 continuam passando | Placar final com 0 reprovados |
+| PBI-09: veículos, `Frota` e `Locacao` como `IImprimivel` | Veículos, Frota e Locacao são IImprimivel; relatórios do Carro, do Patinete, da Frota (cheia e vazia) e da Locacao |
+| PBI-09: lista de `IImprimivel` sem verificar o tipo | ObterImprimiveis devolve a frota e os 3 veículos; relatórios mostram a frota e os 3 veículos |
+| PBI-10: `Patinete` e `CarroEletrico` implementam `IEletrico`; `Carro` não | CarroEletrico e Patinete implementam IEletrico; Carro comum não |
+| PBI-10: `Recarregar()` pela interface | A mesma chamada Recarregar() funciona para CarroEletrico e Patinete |
+| PBI-10: bateria inválida lança exceção e não conta | Consumo 0; consumo acima da carga; autonomia zero; carros elétricos inválidos não aumentam o contador |
+| PBI-11: cadastrar e consultar | Cadastra carro, carro elétrico e patinete; listagem; consulta por placa (existente e inexistente) |
+| PBI-11: aluguel, manutenção, recarga e relatórios | Simulação polimórfica e total com taxa; manutenção com e sem peça; uso e recarga da bateria; relatórios |
+| PBI-11: dados inválidos não encerram o programa | Placa inválida; valor não numérico; autonomia inválida; opção inválida; fim da entrada |
+
+**Quadro do GitHub Projects ao final da sprint:** **[completar]** print final do quadro, com todas as tarefas em "Concluído".
+
 ## H. Retrospectiva
 
-_A ser preenchida ao final da sprint._
+**O que funcionou bem?**
+- O planejamento entrou na `main` no primeiro dia, com as tarefas divididas entre os dois integrantes e a ordem de integração definida. As melhorias registradas na Sprint 3 foram aplicadas.
+- Cada tarefa teve sua branch, saindo da `main` atualizada, e um PR revisado pelo colega. Não houve PRs empilhados nem conflitos de merge.
+- A revisão funcionou: no PR #59, ela encontrou o identificador que pulava números quando um cadastro era recusado, e a correção entrou antes do merge.
+- Separar o serviço (`ServicoVeiculos`) do menu (`MenuConsole`), com entrada e saída injetadas, permitiu testar o menu inteiro com digitação simulada.
+- Os testes das sprints anteriores continuaram passando durante todas as mudanças da hierarquia (classe abstrata, interfaces, `CarroEletrico`).
+
+**Quais foram as principais dificuldades?**
+- A sprint inteira foi executada no dia da entrega final, com as tarefas dependentes umas das outras (T4.2 → T4.3 → T4.5 parte 2 → T4.6 → T4.7). Cada atraso travava a próxima tarefa.
+- Uma implementação da Sprint 4 iniciada antes do planejamento conjunto precisou ser revertida (PR #54), para que a sprint fosse planejada e dividida entre os dois integrantes.
+- A saída dos testes muda com a configuração regional (vírgula ou ponto decimal), o que exigiu verificações de valores independentes dela.
+
+**O planejamento foi adequado ao esforço necessário?**
+Quanto ao escopo e à divisão, sim: todas as tarefas planejadas foram concluídas pelos responsáveis definidos, e as dependências previstas na ordem de integração se confirmaram. Quanto ao prazo, não: as 26 horas estimadas ficaram concentradas em um único dia, sem folga para imprevistos.
+
+**Decisões revistas**
+- A classe `Bateria` foi criada na T4.3, além do que estava no planejamento, para evitar duplicação entre `Patinete` e `CarroEletrico`.
+- O identificador sequencial do menu passou a avançar só depois que o veículo entra na frota (revisão do PR #59).
+- A T4.5, a T4.6 e a T4.7 foram entregues em mais de um PR, para integrar cada parte assim que ficava pronta e liberar as tarefas dependentes.
+
+**O que deveria ser melhorado em um próximo projeto?**
+- Começar a última sprint com mais antecedência da entrega, para ter folga entre as tarefas dependentes.
+- Manter o acompanhamento pelo quadro e a revisão por PR, que evitaram conflitos e encontraram problemas antes do merge.
